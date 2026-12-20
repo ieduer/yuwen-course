@@ -20,3 +20,14 @@ test('older exchanges can be shortened without losing the latest question or int
  const data=parse(prompt);assert(prompt.length<=LIMITS.contextChars);
  for(const t of turns.slice(-3))assert(data.recent.some(r=>r.id===t.id&&r.content===t.content));
 });
+
+test('two complete long exchanges survive a dense lesson and a third question',()=>{
+ for(const id of ['lesson-1711-p1','lesson-1690']){
+  const c=JSON.parse(fs.readFileSync(new URL('../site/dialogue-curriculum/'+id+'.json',import.meta.url)));
+  const turns=[1800,1600,1800,1600,1500].map((n,i)=>({id:'msg-'+i,role:i%2?'teacher':'student',content:'文'.repeat(n)+'尾'+i}));
+  const data=parse(contextFor({curriculum:c,state:projectState(c,[]),question:null,turns}));
+  assert.deepEqual(data.recent,turns);
+  assert.ok(data.passages.length);
+  assert.ok(JSON.stringify(data).length<=LIMITS.contextChars);
+ }
+});

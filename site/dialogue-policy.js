@@ -300,13 +300,34 @@ export function promptParts(prompt){
  const parts=[prompt.slice(0,dataStart),prompt.slice(dataStart,lessonEnd),prompt.slice(lessonEnd)];
  return parts.every(p=>p.length>0)&&parts.join('')===prompt?parts:[prompt];
 }
-export function contextFor({curriculum,state,turns,question,remediation=null,assessments=[],conversationGuide=null,conversationOriginalTasks=null,firstReading=null,paragraphGuide=null,formalStillOpen=null}){
+export function contextFor(input){
+ const {turns}=input;
+ // A student turn starts an exchange. Never leave a reply without its question.
+ const exchanges=[];
+ for(const {id,role,content,questionId} of turns){
+  if(!exchanges.length||role==='student'&&exchanges.at(-1).at(-1).role==='teacher')exchanges.push([]);
+  exchanges.at(-1).push({id,role,content,questionId});
+ }
+
+ // Prefer up to six complete exchanges. If the source packet cannot fit,
+ // repack with one fewer exchange, without dropping the active teacher prompt.
+ const window=exchanges.slice(-6);
+ const active=turns.findLast(t=>t.role==='teacher');
+ for(;;){
+  try{return packContext(input,window.flat());}
+  catch(error){
+   if(!['source_material_budget_exceeded','context_budget_exceeded'].includes(error.message)
+      ||window.length<=1||window[0].some(t=>t.id===active?.id))throw error;
+   window.shift();
+  }
+ }
+}
+function packContext({curriculum,state,turns,question,remediation=null,assessments=[],conversationGuide=null,conversationOriginalTasks=null,firstReading=null,paragraphGuide=null,formalStillOpen=null},recent){
  question=calibratedQuestion(question,curriculum);remediation=calibratedQuestion(remediation,curriculum);
  // r40: a live classical conversation raises study-guide items through the paragraph guide (先答後看), so they leave
  // originalRequirements there; historical reconstructions and calibrations pass neither guide and keep their prompt shape.
  const guided=curriculum.mode==='classical'&&!!(paragraphGuide||conversationGuide||conversationOriginalTasks);
  const allRequirements=originalRequirements(curriculum,state).filter(r=>!guided||r.source?.kind!=='curated-study-guide-item'),allReviewSources=reviewSourceMaterials(curriculum,state);
- let used=0;const recent=[];for(const t of turns.slice(-10).reverse()){if(used+t.content.length>6500)break;used+=t.content.length;const {id,role,content,questionId}=t;recent.unshift({id,role,content,questionId});}
  const data={...(conversationGuide||firstReading?{conversationGuide,firstReading}:{}),...(conversationOriginalTasks?{conversationOriginalTasks}:{}),...(paragraphGuide?{paragraphGuide}:{}),...(formalStillOpen?.length?{formalStillOpen}:{}),curriculumVersion:curriculum.curriculumVersion,persona:curriculum.persona,conversationIdentity:dialogueIdentity(curriculum),authorVoice:authorVoice(curriculum),author:curriculum.author,title:curriculum.title,
   objectives:curriculum.objectives.filter(o=>!['legacy','studyGuide'].includes(o.domain)).map(o=>({id:o.id,criteria:o.criteria,rule:questionItems(curriculum).some(v=>v.id===o.id)&&![question?.objectiveId,remediation?.objectiveId].includes(o.id)?'服務端依保存的題目逐項核對；不是當前題或改述項時不得推定獨立掌握。':o.rule})),
   state:state.objectives.map(o=>({id:o.id,status:o.status})),...(scoreAsked(turns)&&state.score?{lessonScore:state.score}:{}),legacyCompletion:state.legacyCompletion,readingGate:state.readingGate,readyForShangyou:state.readyForShangyou,hasConclusion:state.hasConclusion,
@@ -323,12 +344,6 @@ export function contextFor({curriculum,state,turns,question,remediation=null,ass
   if(JSON.stringify(data).length<=LIMITS.contextChars-256)break;
   data.trajectory.domains=data.trajectory.domains.map(d=>({...d,anchors:d.anchors.map(a=>({...a,quote:a.quote.slice(0,cap),passageQuote:a.passageQuote.slice(0,cap)}))}));
  }
- // Preserve the active exchange, not only its final answer: source reduction
- // below must not orphan a student's response from the author's latest question.
- // Older exchanges remain in stored history and the domain trajectory.
- const activeTeacher=data.recent.findLastIndex(turn=>turn.role==='teacher');
- const activeTurnCount=activeTeacher<0?1:data.recent.length-activeTeacher;
- while(JSON.stringify(data).length>LIMITS.contextChars-256 && data.recent.length>activeTurnCount)data.recent.shift();
  const latestSourceCue=[question?.source,turns.filter(t=>t.role==='student').at(-1)?.content].filter(Boolean).join('\n');
  const pinnedPassages=new Set(curriculum.passages.filter(p=>new RegExp(`(?:^|[^\\w:-])${p.id}(?=$|[^\\w:-])`).test(latestSourceCue)||(question?.source&&p.text.includes(question.source))).map(p=>p.id));
  if(JSON.stringify(data).length>LIMITS.contextChars-256){
