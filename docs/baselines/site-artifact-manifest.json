@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "artifactRoot": ".release/site/",
   "fileCount": 1825,
-  "totalBytes": 212282510,
-  "aggregateSha256": "8f113014d5069c0f8a593ab19d3e278cdd85a88d5f09c04c491c3b6c00ce992d",
+  "totalBytes": 212282680,
+  "aggregateSha256": "36981e81c2598e09748a3d304ec4af4237b43f494bec3f72eae20804b4fd25f7",
   "files": [
     {
       "path": "_headers",
@@ -227,8 +227,8 @@
     },
     {
       "path": "_worker.js/dialogue-policy.js",
-      "bytes": 59565,
-      "sha256": "eeec47d42adb4b276785ecd3c184fdc3882dabbb85f9d39d64c660f35ea9bd56"
+      "bytes": 59735,
+      "sha256": "578b783f8643283811ef24d0c840bb66eb5f78ef22e04d9c3890d910be1d387d"
     },
     {
       "path": "_worker.js/dialogue-public-curriculum.js",
@@ -388,7 +388,7 @@
     {
       "path": ".bdfz-release-artifact.json",
       "bytes": 50003,
-      "sha256": "81ad267d8dac4563d6199e4fa63cf693e9894dac38e2477b8745b22d86143c26"
+      "sha256": "2d2b0df983c910e4ae4aaa1d3d5f5f18712513469b3cd116c38a0899de51ff8d"
     },
     {
       "path": "app-content/latest-stable.json",
