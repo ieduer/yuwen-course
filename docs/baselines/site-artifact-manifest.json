@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "artifactRoot": ".release/site/",
   "fileCount": 1825,
-  "totalBytes": 212282680,
-  "aggregateSha256": "36981e81c2598e09748a3d304ec4af4237b43f494bec3f72eae20804b4fd25f7",
+  "totalBytes": 212283214,
+  "aggregateSha256": "009f1ec748730ef76f08b2a3cc89946fa2528e75b4d765507484535c35bffaef",
   "files": [
     {
       "path": "_headers",
@@ -388,7 +388,7 @@
     {
       "path": ".bdfz-release-artifact.json",
       "bytes": 50003,
-      "sha256": "2d2b0df983c910e4ae4aaa1d3d5f5f18712513469b3cd116c38a0899de51ff8d"
+      "sha256": "754447cb417e0106b39d86ae420eefc0d990ca537ffb6372c99675ffc06374a6"
     },
     {
       "path": "app-content/latest-stable.json",
@@ -3697,8 +3697,8 @@
     },
     {
       "path": "books.html",
-      "bytes": 2198,
-      "sha256": "526e900f66818e1fd1adb47eb0079f12821f10766d2350260de89f319dccdb89"
+      "bytes": 2287,
+      "sha256": "9138c30d29ac2c7d1c8d6c8f7e6d2a67417ee35c2c4800ffba5ef61098960bc0"
     },
     {
       "path": "data/classical-first-read/index.json",
@@ -9047,8 +9047,8 @@
     },
     {
       "path": "dialogue.html",
-      "bytes": 10212,
-      "sha256": "cb7150763047f1e17619c7b88106f61184c0c9ef98b21fa6551b5db66e19dfdb"
+      "bytes": 10301,
+      "sha256": "d615fcea2f5109a958ffd85b147151b2c92b4c3b3eaa2a520d9a5024482391cd"
     },
     {
       "path": "evaluation-scheduler.js",
@@ -9057,18 +9057,18 @@
     },
     {
       "path": "genres.html",
-      "bytes": 2219,
-      "sha256": "998f9c890c585422c357fe0e6adfd7377e6c43ab5c2641a4e91a2bd66f8cfc42"
+      "bytes": 2308,
+      "sha256": "089ce8a4532c6880f4697bcb4ed4988594533d1c52491ed261b4f51be3a925df"
     },
     {
       "path": "index.html",
-      "bytes": 11886,
-      "sha256": "12d932b2b7986f9021d7382f05614bc2b21e1da12ff4d171939344aef597ff9f"
+      "bytes": 11975,
+      "sha256": "250238c01c416e227553987d6163fd79c809cc944f48ebce12cf68b947e54f47"
     },
     {
       "path": "junior.html",
-      "bytes": 4434,
-      "sha256": "8c3425ade037bf2fd86120912a3577f2eee76f8a60ef07a0bd8936f6c9774d1d"
+      "bytes": 4523,
+      "sha256": "47eabe9bb737b78a9b1efe9158aafe80d360f1e50a85d81c2600930313862406"
     },
     {
       "path": "lesson-blueprint-rules.js",
@@ -9127,8 +9127,8 @@
     },
     {
       "path": "star.html",
-      "bytes": 5714,
-      "sha256": "17804086bef3fe7c6baa6f8467f55ffb30ffe1bbfceae6a368c3f55e7e69f37e"
+      "bytes": 5803,
+      "sha256": "97534aa8f064bb6aa37d64dd134db1275a0593311989d799c6d2681d0b18614b"
     }
   ]
 }
