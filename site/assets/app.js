@@ -5658,6 +5658,34 @@ function bindEvents() {
     renderBooks();
     renderLessonIndex();
   });
+  // Some touch engines cancel pointer events on the fixed drawer but never
+  // move its nested scroller. Leave native flings, taps and zoom alone.
+  const index = els.lessonIndex;
+  let drag = null;
+  index.addEventListener("touchstart", (event) => {
+    const finger = event.touches[0];
+    drag = event.touches.length === 1
+      ? { x: finger.clientX, y: finger.clientY, top: index.scrollTop, manual: false }
+      : null;
+  }, { passive: true });
+  index.addEventListener("touchmove", (event) => {
+    if (!drag || event.touches.length !== 1) return;
+    const finger = event.touches[0];
+    const dy = drag.y - finger.clientY;
+    if (!drag.manual) {
+      if (index.scrollTop !== drag.top) {
+        drag = null;
+        return;
+      }
+      if (Math.abs(dy) < 28 || Math.abs(dy) <= Math.abs(finger.clientX - drag.x)) return;
+      drag.manual = true;
+    }
+    if (event.cancelable) event.preventDefault();
+    index.scrollTop = drag.top + dy;
+  }, { passive: false });
+  for (const type of ["touchend", "touchcancel"]) {
+    index.addEventListener(type, () => { drag = null; }, { passive: true });
+  }
   els.lessonIndex.addEventListener("click", (event) => {
     const button = event.target.closest("[data-lesson]");
     if (button) showLesson(button.dataset.lesson, { closeAtlasOnCompact: true });

@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "artifactRoot": ".release/site/",
   "fileCount": 1825,
-  "totalBytes": 212283462,
-  "aggregateSha256": "c572141c747cb7b9107efa86a757b1ed09195cf5a48d3d3ac723c9de01c6bd74",
+  "totalBytes": 212284575,
+  "aggregateSha256": "778ecfc0c0164da89973b2b2d3dcc0681e6cfccdacf2067efba6f6abad0d3863",
   "files": [
     {
       "path": "_headers",
@@ -388,7 +388,7 @@
     {
       "path": ".bdfz-release-artifact.json",
       "bytes": 50003,
-      "sha256": "82bf2d4e903e3e93ce13028cf263f4ef43747c59c43687e8275ed9f06b55b61a"
+      "sha256": "df35c1738b81bdb5d0c827a504d3924f4ccd9fa910257b67e9dafa8c59e398e5"
     },
     {
       "path": "app-content/latest-stable.json",
@@ -1937,8 +1937,8 @@
     },
     {
       "path": "assets/app.js",
-      "bytes": 268302,
-      "sha256": "6a8ad5a0dd6ab56f08d56d92939278180efaef5bf96820e863cc65d711fe5b49"
+      "bytes": 269415,
+      "sha256": "53a4e325f366c8cfa3623a78154a07f910818f1d0cd4c26bfe7cbd45d3c2b506"
     },
     {
       "path": "assets/atlas.css",
@@ -9063,7 +9063,7 @@
     {
       "path": "index.html",
       "bytes": 12112,
-      "sha256": "0f0dd66a15dd8841825ab210152999adc996bf9be6dea3e1b2d38314d6ebea9c"
+      "sha256": "8f2c0cf47d1aa83c8aaa5d6c0e7fad5c3b04a83b6e23be98f7782378b3dee014"
     },
     {
       "path": "junior.html",

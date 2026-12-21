@@ -58,7 +58,7 @@ function check(name, condition, detail = "") {
 }
 
 async function waitForLesson(page) {
-  await page.goto(`${baseUrl}/#lesson-1727`, { waitUntil: "domcontentloaded" });
+  await page.goto(`${baseUrl}/?view=legacy#lesson-1727`, { waitUntil: "domcontentloaded" });
   await page.waitForFunction(() => (
     document.querySelector("#lesson-index .lesson-link")
       && document.querySelector("#lesson-title")?.textContent.trim() !== "課文"
@@ -334,7 +334,7 @@ async function verifyLessonTitleStability(browser) {
     });
     const page = await context.newPage();
     try {
-      await page.goto(`${baseUrl}/#lesson-1458`, { waitUntil: "domcontentloaded" });
+      await page.goto(`${baseUrl}/?view=legacy#lesson-1458`, { waitUntil: "domcontentloaded" });
       await page.waitForFunction(() => (
         document.querySelector("#lesson-title")?.textContent.includes("中国人民站起来了")
       ), null, { timeout: 20_000 });
