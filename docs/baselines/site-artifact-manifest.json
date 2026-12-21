@@ -2,8 +2,8 @@
   "schemaVersion": 1,
   "artifactRoot": ".release/site/",
   "fileCount": 1825,
-  "totalBytes": 212283214,
-  "aggregateSha256": "009f1ec748730ef76f08b2a3cc89946fa2528e75b4d765507484535c35bffaef",
+  "totalBytes": 212283462,
+  "aggregateSha256": "c572141c747cb7b9107efa86a757b1ed09195cf5a48d3d3ac723c9de01c6bd74",
   "files": [
     {
       "path": "_headers",
@@ -388,7 +388,7 @@
     {
       "path": ".bdfz-release-artifact.json",
       "bytes": 50003,
-      "sha256": "754447cb417e0106b39d86ae420eefc0d990ca537ffb6372c99675ffc06374a6"
+      "sha256": "82bf2d4e903e3e93ce13028cf263f4ef43747c59c43687e8275ed9f06b55b61a"
     },
     {
       "path": "app-content/latest-stable.json",
@@ -9062,8 +9062,8 @@
     },
     {
       "path": "index.html",
-      "bytes": 11975,
-      "sha256": "250238c01c416e227553987d6163fd79c809cc944f48ebce12cf68b947e54f47"
+      "bytes": 12112,
+      "sha256": "0f0dd66a15dd8841825ab210152999adc996bf9be6dea3e1b2d38314d6ebea9c"
     },
     {
       "path": "junior.html",
@@ -9127,8 +9127,8 @@
     },
     {
       "path": "star.html",
-      "bytes": 5803,
-      "sha256": "97534aa8f064bb6aa37d64dd134db1275a0593311989d799c6d2681d0b18614b"
+      "bytes": 5914,
+      "sha256": "b4cf61be0de000f90cdd2d251ac9b5e87cf8b66627127fbbf6ddc4ea526e34fd"
     }
   ]
 }
