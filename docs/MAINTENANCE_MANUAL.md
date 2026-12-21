@@ -1,3 +1,5 @@
+> 2026-12-20 05:32 UTC · 語文課 Pages r50 d24f3ae / 6dedad12，按完整輪次保留最多六組歷史，示範登入四輪通過。回退 Pages d492dd1a。資料庫、排程、App 和模型配置未變。 [驗收紀錄](/Users/ylsuen/CF/_meta/reports/operations/dialog-check-20261220/REPORT.md)。下方同項舊狀態留作歷史。
+
 ## Current 2026-11-20 — D1 0014: partial index for the receipt reconciliation (accepted; database only)
 
 **Accepted:** source `4a6b613` on `main` (migration `migrations/0014_evidence_outbox_reconcile_due_index.sql`, sha256 `f6296eb2…8eb4`, plus `scripts/test_outbox_reconcile_index.mjs`), applied to `yuwen-reading-db` at 2026-11-20T01:54:25Z by one request; registry data target `yw-reading-db-data` verified 01:54:46Z (0001–0014). No Pages or scheduler release: Pages stays r49 `d492dd1a` (section below), the scheduler stays version `222dca64` (source `f06c022a`, still not in `main`). Status `20261120-yw-database-index-maintenance`. Owner 2026-11-20: 「Apply now」. Report and evidence: `/Users/ylsuen/CF/_meta/reports/operations/yw-outbox-reconcile-index-20261120/`.
